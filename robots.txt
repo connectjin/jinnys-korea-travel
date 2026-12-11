@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Jinny's Korea Travel
+# NOTE: GitHub Pages serves a project site at /jinnys-korea-travel/.
+# Crawlers only read robots.txt at the domain root (https://connectjin.github.io/robots.txt),
+# so this file becomes effective when the site moves to its own domain (or a user site repo).
+Sitemap: https://connectjin.github.io/jinnys-korea-travel/sitemap.xml
