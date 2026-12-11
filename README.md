@@ -1,7 +1,9 @@
 # Jinny's Korea Travel
 
-An English-language Korea travel blog for **Jinny (김연진)** — built as a static site so it can live on
-GitHub Pages for free, with no build step, no CMS and nothing to maintain but the HTML.
+An English-language Korea travel site for **Jinny (김연진)** — a Korean local writing about where Koreans actually
+go: neighborhoods, food and cultural trends beyond the tourist checklist, organized province by province.
+Built as a static site so it can live on GitHub Pages for free, with no build step, no CMS and nothing to
+maintain but the HTML.
 
 Live URL (after Pages is enabled): **https://connectjin.github.io/jinnys-korea-travel/**
 
@@ -11,7 +13,7 @@ Live URL (after Pages is enabled): **https://connectjin.github.io/jinnys-korea-t
 
 ```
 jinnys-korea-travel/
-├── index.html                     # home: hero, city filters, story grid, about strip
+├── index.html                     # home: hero, region filters, story grid, region index, about strip
 ├── about.html                     # About Jinny
 ├── 404.html                       # GitHub Pages custom 404
 ├── posts/
@@ -169,7 +171,7 @@ Rendered with headless Chromium at 1440×900 and 390×844 (iPhone viewport), plu
 | No horizontal overflow at 390 px | ✅ none |
 | Console / JS errors | ✅ none |
 | Relative links resolve under `/jinnys-korea-travel/` base path | ✅ 0 HTTP errors across 7 URLs |
-| Category filter (All / Gyeongju / Seoul / Busan / Travel Tips) | ✅ 1 card on Seoul, empty-state on Busan |
+| Region filter (All / Seoul / Gyeongju / Busan / Jeju) | ✅ counts per region, region-aware empty state |
 | Mobile menu toggle | ✅ opens/closes |
 | 404 page styling + links | ✅ loads under the project path |
 | Fonts | Fraunces + DM Sans load from Google Fonts |
