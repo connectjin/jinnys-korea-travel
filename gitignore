@@ -1,0 +1,4 @@
+.tmp/
+.qa/
+.DS_Store
+.deploy/
