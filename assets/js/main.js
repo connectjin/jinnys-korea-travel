@@ -12,11 +12,26 @@
     });
   }
 
-  /* Category filter on the home page ------------------------------------ */
+  /* Region filter on the home page --------------------------------------- */
   var filters = document.querySelectorAll('[data-filter]');
   var cards = document.querySelectorAll('[data-post-category]');
   var empty = document.querySelector('[data-empty-state]');
+  var emptyTitle = document.querySelector('[data-empty-title]');
+  var emptyBody = document.querySelector('[data-empty-body]');
   var resultNote = document.querySelector('[data-result-note]');
+
+  /* Copy shown when a region has no stories yet — keeps the empty state
+     sounding like a person planning the next trip, not a broken page. */
+  var regionComing = {
+    busan: {
+      title: 'Busan is next on the list.',
+      body: 'Haeundae before the tour buses, Yeongdo, and the seafood places locals keep to themselves. Field notes are being collected now — Seoul and Gyeongju are open meanwhile.'
+    },
+    jeju: {
+      title: 'Jeju is in the works.',
+      body: 'The island Koreans return to every year, and the cafes they drive an hour for. Until then, Seoul and Gyeongju are open.'
+    }
+  };
 
   function applyFilter(cat) {
     var shown = 0;
@@ -28,9 +43,24 @@
     filters.forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === cat ? 'true' : 'false');
     });
-    if (empty) { empty.classList.toggle('is-visible', shown === 0); }
+    if (empty) {
+      if (shown === 0 && regionComing[cat]) {
+        if (emptyTitle) { emptyTitle.textContent = regionComing[cat].title; }
+        if (emptyBody) { emptyBody.textContent = regionComing[cat].body; }
+      } else if (emptyTitle && emptyBody) {
+        emptyTitle.textContent = 'This chapter is still being written.';
+        emptyBody.textContent = 'The first Busan and Jeju stories are being gathered now. In the meantime, Seoul and Gyeongju are open.';
+      }
+      empty.classList.toggle('is-visible', shown === 0);
+    }
     if (resultNote) {
-      resultNote.textContent = shown + (shown === 1 ? ' story' : ' stories');
+      if (shown === 0) {
+        var pressed = document.querySelector('[data-filter="' + cat + '"]');
+        var label = pressed ? pressed.textContent.replace(/\d+/g, '').trim() : cat;
+        resultNote.textContent = label + ' · in progress';
+      } else {
+        resultNote.textContent = shown + (shown === 1 ? ' story' : ' stories');
+      }
     }
     if (window.history && window.history.replaceState) {
       var url = cat === 'all' ? window.location.pathname : window.location.pathname + '?cat=' + cat;
@@ -46,7 +76,7 @@
     });
 
     var initial = new URLSearchParams(window.location.search).get('cat');
-    if (initial) { applyFilter(initial); } else { applyFilter('all'); }
+    applyFilter(initial || 'all');
   }
 
   /* Reading progress bar ------------------------------------------------- */
