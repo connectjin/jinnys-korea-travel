@@ -13,7 +13,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/gyeongju/miffy-store-gyeongju-hwangridan-gil.jpg</image:loc>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/gyeongju/gyeongju-souvenir-03-miffy-store-gyeongju-shopfront.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/gyeongju/gyeongju-souvenir-04-miffy-store-cheomseongdae-statue.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/gyeongju/gyeongju-souvenir-12-barley-bread-miffy-on-bag.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/gyeongju/gyeongju-souvenir-13-gyeongju-cherry-wine-tshirt-shop.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/gyeongju/gyeongju-souvenir-18-starbucks-daereungwon-gyeongju-mug.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/gyeongju/gyeongju-souvenir-29-museum-shop-seokguram-keyring.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -22,7 +37,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/gyeongju/gyeongju-10won-bread-cheese.jpg</image:loc>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/gyeongju/gyeongju-street-01-hwangridan-gil-street-dusk.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/gyeongju/gyeongju-street-05-grandpa-10won-bread-queue.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/gyeongju/gyeongju-street-07-10won-bread-cheese-pull.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/gyeongju/gyeongju-street-08-yangwol-taek-juak-plate.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/gyeongju/gyeongju-street-16-tardang-fruit-mochi-hand.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/gyeongju/gyeongju-street-24-daegae-chicken-gangjeong-cup.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -31,7 +61,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/seoul/wanita-music-lounge-seongsu.jpg</image:loc>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/seongsu/seongsu-wanita-01-jinny-lala-land-lp.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/seongsu/seongsu-wanita-02-lounge-panorama-christmas.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/seongsu/seongsu-wanita-12-table-turntable-drinks.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/seongsu/seongsu-wanita-20-private-listening-room.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/seongsu/seongsu-wanita-24-altec-a7-speaker.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://connectjin.github.io/jinnys-korea-travel/assets/images/seongsu/seongsu-wanita-28-christmas-tree-lounge.jpg</image:loc>
     </image:image>
   </url>
   <url>
