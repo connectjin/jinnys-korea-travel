@@ -1,14 +1,6 @@
-# ads.txt — Google AdSense authorised seller template
-#
-# 1. Get your publisher ID from AdSense (it looks like pub-0000000000000000).
-# 2. Replace the placeholder below with that number.
-# 3. This file must be served from the ROOT of the domain that runs the ads:
-#        https://YOUR-DOMAIN/ads.txt
-#    On GitHub Pages a project site (connectjin.github.io/jinnys-korea-travel/)
-#    cannot own the domain root, so ads.txt only takes effect once the site has
-#    its own custom domain (repo at the domain root) — see README.md.
-#
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
-
-# Placeholder only — no seller is authorised until the line above is uncommented
-# and the publisher ID is filled in.
+# ads.txt — Jinny's Korea Travel (Google AdSense)
+# Publisher: 김연진 / yjkimkr1117@gmail.com
+# Read by crawlers only at the domain root, i.e. https://connectjin.github.io/ads.txt
+# (a GitHub Pages project site cannot serve /ads.txt; this copy travels with the repo
+#  and is served at https://connectjin.github.io/jinnys-korea-travel/ads.txt)
+google.com, pub-6260724716497071, DIRECT, f08c47fec0942fa0
