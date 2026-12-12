@@ -521,6 +521,20 @@ p { margin: 0 0 1.15em; }
 .factbox dt { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .factbox dd { margin: 0 0 8px; font-size: .95rem; color: var(--ink-soft); }
 
+/* address + map links, one line under each place heading */
+.place-links {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  margin: -4px 0 22px; font-size: .8rem; line-height: 1.3;
+}
+.place-links .place-address { color: var(--muted); margin-right: 4px; }
+.place-links a {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--paper-2); color: var(--ink-soft); text-decoration: none;
+  font-size: .78rem; letter-spacing: .02em;
+}
+.place-links a:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
 .tip {
   margin: 2em 0; padding: 20px 22px; border-radius: var(--radius);
   background: #f6efe2; border-left: 3px solid var(--gyeongju);
