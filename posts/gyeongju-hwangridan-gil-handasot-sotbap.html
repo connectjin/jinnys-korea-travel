@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261213">
 
 
 <script type="application/ld+json">
@@ -89,11 +89,29 @@
     <nav class="nav" aria-label="Main">
       <ul>
         <li><a href="../index.html">All stories</a></li>
-        <li><a href="../index.html?cat=seoul">Seoul</a></li>
-        <li><a href="../index.html?cat=gyeongju" aria-current="page">Gyeongju</a></li>
-        <li><a href="../index.html?cat=busan">Busan</a></li>
-        <li><a href="../index.html?cat=jeju">Jeju</a></li>
-        <li><a href="../index.html#regions">More regions</a></li>
+        <li class="nav-regions">
+          <details class="nav-drop">
+            <summary>Regions</summary>
+            <div class="nav-drop-panel">
+              <ul>
+              <li><a href="../index.html?region=seoul">Seoul</a></li>
+              <li><a href="../index.html?region=incheon">Incheon</a></li>
+              <li><a href="../index.html?region=gyeonggi">Gyeonggi</a></li>
+              <li><a href="../index.html?region=gangwon">Gangwon</a></li>
+              <li><a href="../index.html?region=jeolla">Jeolla</a></li>
+              <li>
+                <a href="../index.html?region=gyeongsang" aria-current="page">Gyeongsang</a>
+                <ul class="nav-drop-sub">
+                  <li><a href="../index.html?region=gyeongsang&amp;city=gyeongju">Gyeongju</a></li>
+                  <li><a href="../index.html?region=gyeongsang&amp;city=tongyeong">Tongyeong</a></li>
+                </ul>
+              </li>
+              <li><a href="../index.html?region=chungcheong">Chungcheong</a></li>
+              <li><a href="../index.html?region=jeju">Jeju</a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
         <li><a href="../about.html">About Jinny</a></li>
       </ul>
     </nav>
@@ -104,11 +122,20 @@
   <div class="mobile-nav" id="mobile-nav" data-mobile-nav>
     <ul>
       <li><a href="../index.html">All stories</a></li>
-      <li><a href="../index.html?cat=seoul">Seoul</a></li>
-      <li><a href="../index.html?cat=gyeongju">Gyeongju</a></li>
-      <li><a href="../index.html?cat=busan">Busan</a></li>
-      <li><a href="../index.html?cat=jeju">Jeju</a></li>
-      <li><a href="../index.html#regions">More regions</a></li>
+        <li><a href="../index.html?region=seoul">Seoul</a></li>
+        <li><a href="../index.html?region=incheon">Incheon</a></li>
+        <li><a href="../index.html?region=gyeonggi">Gyeonggi</a></li>
+        <li><a href="../index.html?region=gangwon">Gangwon</a></li>
+        <li><a href="../index.html?region=jeolla">Jeolla</a></li>
+        <li class="mobile-nav-group">
+          <a href="../index.html?region=gyeongsang">Gyeongsang</a>
+          <ul class="sub">
+            <li><a href="../index.html?region=gyeongsang&amp;city=gyeongju">Gyeongju</a></li>
+            <li><a href="../index.html?region=gyeongsang&amp;city=tongyeong">Tongyeong</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html?region=chungcheong">Chungcheong</a></li>
+        <li><a href="../index.html?region=jeju">Jeju</a></li>
       <li><a href="../about.html">About Jinny</a></li>
     </ul>
   </div>
@@ -117,7 +144,7 @@
 <main id="main">
   <article>
     <header class="article-header wrap">
-      <p class="eyebrow">Gyeongju · Hwangridan-gil</p>
+      <p class="eyebrow"><span class="crumb"><a href="../index.html?region=gyeongsang">Gyeongsang</a> · <a href="../index.html?region=gyeongsang&amp;city=gyeongju">Gyeongju</a> · Hwangridan-gil</span></p>
       <h1>Handasot: Sotbap and Grilled Fish Beside Cheomseongdae</h1>
       <p class="dek">Rice cooked to order in its own pot, eight side dishes on a wooden tray, and a handful of parking spaces in front — which, this close to Cheomseongdae, is the rare part.</p>
       <div class="article-meta">
@@ -405,11 +432,16 @@
       </div>
       <div>
         <h4>Regions</h4>
-        <ul>
-          <li><a href="../index.html?cat=seoul">Seoul</a></li>
-          <li><a href="../index.html?cat=gyeongju">Gyeongju</a></li>
-          <li><a href="../index.html?cat=busan">Busan (next up)</a></li>
-          <li><a href="../index.html?cat=jeju">Jeju (in the works)</a></li>
+        <ul class="footer-regions">
+          <li><a href="../index.html?region=seoul">Seoul</a></li>
+          <li><a href="../index.html?region=incheon">Incheon</a></li>
+          <li><a href="../index.html?region=gyeonggi">Gyeonggi</a></li>
+          <li><a href="../index.html?region=gangwon">Gangwon</a></li>
+          <li><a href="../index.html?region=jeolla">Jeolla</a></li>
+          <li><a href="../index.html?region=gyeongsang">Gyeongsang</a>
+            <span class="footer-sub">(<a href="../index.html?region=gyeongsang&amp;city=gyeongju">Gyeongju</a> · <a href="../index.html?region=gyeongsang&amp;city=tongyeong">Tongyeong</a>)</span></li>
+          <li><a href="../index.html?region=chungcheong">Chungcheong</a></li>
+          <li><a href="../index.html?region=jeju">Jeju</a></li>
         </ul>
       </div>
       <div>
@@ -417,7 +449,7 @@
         <ul>
           <li><a href="../about.html">About Jinny</a></li>
           <li><a href="https://m.blog.naver.com/iloveu30o0" rel="noopener" target="_blank">Korean blog</a></li>
-          <li><a href="../index.html#regions">More regions</a></li>
+          <li><a href="../index.html#regions">All regions</a></li>
         </ul>
       </div>
     </div>
@@ -430,6 +462,6 @@
   </div>
 </footer>
 
-<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/main.js?v=20261213" defer></script>
 </body>
 </html>
