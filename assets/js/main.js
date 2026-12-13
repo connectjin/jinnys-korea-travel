@@ -12,14 +12,52 @@
     });
   }
 
+  /* Regions menu: Gyeongsang keeps its cities folded until asked for ---- */
+  var subGroups = Array.prototype.slice.call(document.querySelectorAll('[data-nav-sub]'));
+
+  function setSubOpen(group, open) {
+    var btn = group.querySelector('[data-nav-sub-btn]');
+    group.classList.toggle('is-open', open);
+    if (btn) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  }
+
+  // Desktop hover opens the city list; a click on the row toggles it too.
+  var canHover = window.matchMedia &&
+    window.matchMedia('(min-width: 900px) and (hover: hover)').matches;
+
+  subGroups.forEach(function (group) {
+    var btn = group.querySelector('[data-nav-sub-btn]');
+    if (!btn) { return; }
+    btn.addEventListener('click', function () {
+      setSubOpen(group, !group.classList.contains('is-open'));
+    });
+    if (canHover) {
+      var hoverTimer;
+      group.addEventListener('mouseenter', function () {
+        window.clearTimeout(hoverTimer);
+        setSubOpen(group, true);
+      });
+      group.addEventListener('mouseleave', function () {
+        window.clearTimeout(hoverTimer);
+        hoverTimer = window.setTimeout(function () { setSubOpen(group, false); }, 140);
+      });
+    }
+  });
+
   /* Regions menu: close it when the click lands somewhere else ----------- */
   var drops = Array.prototype.slice.call(document.querySelectorAll('details.nav-drop'));
   if (drops.length) {
+    var closeDrop = function (d) {
+      d.open = false;
+      Array.prototype.forEach.call(d.querySelectorAll('[data-nav-sub]'), function (g) {
+        setSubOpen(g, false);
+      });
+    };
     document.addEventListener('click', function (e) {
-      drops.forEach(function (d) { if (d.open && !d.contains(e.target)) { d.open = false; } });
+      drops.forEach(function (d) { if (d.open && !d.contains(e.target)) { closeDrop(d); } });
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { drops.forEach(function (d) { d.open = false; }); }
+      if (e.key === 'Escape') { drops.forEach(closeDrop); }
     });
   }
 
