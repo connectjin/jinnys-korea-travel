@@ -183,6 +183,11 @@ p { margin: 0 0 1.15em; }
   border-left: 1px solid var(--line);
 }
 .nav-sub.is-open > .nav-sub-panel { display: block; animation: sub-fade .16s ease-out; }
+/* A mouse that can hover previews the cities without a click. */
+@media (min-width: 900px) and (hover: hover) {
+  .nav-sub:hover > .nav-sub-panel { display: block; }
+  .nav-sub:hover .chev { transform: rotate(90deg); }
+}
 .nav-sub-panel a {
   padding: 4px 0; font-size: .7rem; color: var(--muted); letter-spacing: .08em;
 }
