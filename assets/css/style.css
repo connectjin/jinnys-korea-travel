@@ -164,12 +164,30 @@ p { margin: 0 0 1.15em; }
 }
 .nav-drop-panel a:hover,
 .nav-drop-panel a[aria-current="page"] { color: var(--accent); }
-.nav-drop-sub {
-  margin: 2px 0 6px; padding-left: 12px; border-left: 1px solid var(--line);
+/* Gyeongsang and its cities: the row opens a folded list underneath */
+.nav-sub { position: relative; }
+.nav-sub-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; margin: 0; padding: 6px 0; border: 0; background: none; cursor: pointer;
+  font-family: var(--sans); font-size: .74rem; letter-spacing: .1em; font-weight: 400;
+  text-transform: uppercase; color: var(--ink-soft); text-align: left;
 }
-.nav-drop-sub a {
+.nav-sub-btn:hover,
+.nav-sub.is-open > .nav-sub-btn { color: var(--accent); }
+.nav-sub .chev {
+  font-size: .95rem; line-height: 1; opacity: .55; transition: transform .2s ease;
+}
+.nav-sub.is-open .chev { transform: rotate(90deg); }
+.nav-drop-panel .nav-sub-panel {
+  display: none; margin: 2px 0 6px; padding-left: 12px; list-style: none;
+  border-left: 1px solid var(--line);
+}
+.nav-sub.is-open > .nav-sub-panel { display: block; animation: sub-fade .16s ease-out; }
+.nav-sub-panel a {
   padding: 4px 0; font-size: .7rem; color: var(--muted); letter-spacing: .08em;
 }
+.nav-sub-panel a:hover { color: var(--accent); }
+@keyframes sub-fade { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
 
 .nav-toggle {
   display: inline-flex; align-items: center; gap: 8px; background: none;
@@ -203,7 +221,16 @@ p { margin: 0 0 1.15em; }
   display: block; padding: 12px 20px; text-decoration: none; color: var(--ink);
   font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
 }
-.mobile-nav .sub { padding: 0; }
+.mobile-nav .sub { display: none; padding: 0; }
+.mobile-nav-group.is-open > .sub { display: block; }
+.mobile-sub-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; margin: 0; padding: 12px 20px; border: 0; background: none; cursor: pointer;
+  font-family: var(--sans); font-size: .8rem; letter-spacing: .14em; font-weight: 400;
+  text-transform: uppercase; color: var(--ink); text-align: left;
+}
+.mobile-sub-btn .chev { font-size: 1rem; line-height: 1; opacity: .5; transition: transform .2s ease; }
+.mobile-nav-group.is-open .mobile-sub-btn .chev { transform: rotate(90deg); }
 .mobile-nav .sub a {
   padding: 8px 20px 8px 34px; font-size: .72rem; letter-spacing: .1em; color: var(--muted);
 }
@@ -510,9 +537,6 @@ p { margin: 0 0 1.15em; }
 .site-footer a { color: var(--ink-soft); text-decoration: none; font-size: .9rem; }
 .site-footer a:hover { color: var(--accent); }
 .footer-brand p { color: var(--muted); font-size: .88rem; max-width: 40ch; }
-.footer-regions .footer-sub { font-size: .78rem; color: var(--muted); }
-.footer-regions .footer-sub a { font-size: .82rem; color: var(--muted); }
-.footer-regions .footer-sub a:hover { color: var(--accent); }
 .disclosure {
   margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line);
   font-size: .74rem; color: var(--muted); line-height: 1.7;
