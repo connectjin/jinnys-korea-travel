@@ -71,11 +71,29 @@
     <nav class="nav" aria-label="Main">
       <ul>
         <li><a href="index.html">All stories</a></li>
-        <li><a href="index.html?cat=seoul">Seoul</a></li>
-        <li><a href="index.html?cat=gyeongju">Gyeongju</a></li>
-        <li><a href="index.html?cat=busan">Busan</a></li>
-        <li><a href="index.html?cat=jeju">Jeju</a></li>
-        <li><a href="index.html#regions">More regions</a></li>
+        <li class="nav-regions">
+          <details class="nav-drop">
+            <summary>Regions</summary>
+            <div class="nav-drop-panel">
+              <ul>
+              <li><a href="index.html?region=seoul">Seoul</a></li>
+              <li><a href="index.html?region=incheon">Incheon</a></li>
+              <li><a href="index.html?region=gyeonggi">Gyeonggi</a></li>
+              <li><a href="index.html?region=gangwon">Gangwon</a></li>
+              <li><a href="index.html?region=jeolla">Jeolla</a></li>
+              <li>
+                <a href="index.html?region=gyeongsang">Gyeongsang</a>
+                <ul class="nav-drop-sub">
+                  <li><a href="index.html?region=gyeongsang&amp;city=gyeongju">Gyeongju</a></li>
+                  <li><a href="index.html?region=gyeongsang&amp;city=tongyeong">Tongyeong</a></li>
+                </ul>
+              </li>
+              <li><a href="index.html?region=chungcheong">Chungcheong</a></li>
+              <li><a href="index.html?region=jeju">Jeju</a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
         <li><a href="about.html" aria-current="page">About Jinny</a></li>
       </ul>
     </nav>
@@ -86,12 +104,21 @@
   <div class="mobile-nav" id="mobile-nav" data-mobile-nav>
     <ul>
       <li><a href="index.html">All stories</a></li>
-      <li><a href="index.html?cat=seoul">Seoul</a></li>
-      <li><a href="index.html?cat=gyeongju">Gyeongju</a></li>
-      <li><a href="index.html?cat=busan">Busan</a></li>
-      <li><a href="index.html?cat=jeju">Jeju</a></li>
-      <li><a href="index.html#regions">More regions</a></li>
-      <li><a href="about.html">About Jinny</a></li>
+        <li><a href="index.html?region=seoul">Seoul</a></li>
+        <li><a href="index.html?region=incheon">Incheon</a></li>
+        <li><a href="index.html?region=gyeonggi">Gyeonggi</a></li>
+        <li><a href="index.html?region=gangwon">Gangwon</a></li>
+        <li><a href="index.html?region=jeolla">Jeolla</a></li>
+        <li class="mobile-nav-group">
+          <a href="index.html?region=gyeongsang">Gyeongsang</a>
+          <ul class="sub">
+            <li><a href="index.html?region=gyeongsang&amp;city=gyeongju">Gyeongju</a></li>
+            <li><a href="index.html?region=gyeongsang&amp;city=tongyeong">Tongyeong</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html?region=chungcheong">Chungcheong</a></li>
+        <li><a href="index.html?region=jeju">Jeju</a></li>
+      <li><a href="about.html" aria-current="page">About Jinny</a></li>
     </ul>
   </div>
 </header>
@@ -112,7 +139,7 @@
 
       <p>Friends who visit Korea keep asking me where to go, and I got tired of sending them guides that only listed the famous places, without prices or much about how anything works. So the English version is for them, and for anyone else planning a trip here. The posts have the details I'd want before I go: which of the souvenir shops on Hwangridan-gil sell something made in Gyeongju, what an evening at a listening room in Seongsu costs and how it works, whether the famous snack is worth standing in line for.</p>
 
-      <p>The guides are organised by province and city, the way I plan trips myself, so you can start with wherever you're going.</p>
+      <p>The guides are organised by region, and by city inside each region, the way I plan trips myself, so you can start with wherever you're going.</p>
 
       </div>
     </div>
@@ -127,7 +154,7 @@
       </ol>
 
       <h2>Where it goes next</h2>
-      <p>Right now there are guides for <strong>Seoul</strong> (Seongsu-dong, and whatever I'm circling that month) and <strong>Gyeongju</strong> (Hwangridan-gil souvenirs and street food). <strong>Busan</strong> is next, then <strong>Jeju</strong>, then the day trips around Seoul and the food provinces. Each region has its own row on the <a href="index.html#regions">home page</a>, and every post says which region it belongs to.</p>
+      <p>Right now there are guides for <strong>Seoul</strong> (Seongsu-dong, and whatever I'm circling that month) and for <strong>Gyeongsang</strong>, which so far means <strong>Gyeongju</strong> and <strong>Tongyeong</strong>. <strong>Busan</strong> is next, then <strong>Jeju</strong>, then day trips into <strong>Gyeonggi</strong> and <strong>Gangwon</strong> and the food provinces, <strong>Jeolla</strong> and <strong>Chungcheong</strong>. Each region has its own row on the <a href="index.html#regions">home page</a>, with its cities underneath, and every post says which region it belongs to.</p>
 
       <p>If there's a place you want covered — or one you think I got wrong — the fastest way to reach me is through my <a href="https://m.blog.naver.com/iloveu30o0" rel="noopener" target="_blank">Korean blog</a>.</p>
 
@@ -164,11 +191,16 @@
       </div>
       <div>
         <h4>Regions</h4>
-        <ul>
-          <li><a href="index.html?cat=seoul">Seoul</a></li>
-          <li><a href="index.html?cat=gyeongju">Gyeongju</a></li>
-          <li><a href="index.html?cat=busan">Busan (next up)</a></li>
-          <li><a href="index.html?cat=jeju">Jeju (in the works)</a></li>
+        <ul class="footer-regions">
+          <li><a href="index.html?region=seoul">Seoul</a></li>
+          <li><a href="index.html?region=incheon">Incheon</a></li>
+          <li><a href="index.html?region=gyeonggi">Gyeonggi</a></li>
+          <li><a href="index.html?region=gangwon">Gangwon</a></li>
+          <li><a href="index.html?region=jeolla">Jeolla</a></li>
+          <li><a href="index.html?region=gyeongsang">Gyeongsang</a>
+            <span class="footer-sub">(<a href="index.html?region=gyeongsang&amp;city=gyeongju">Gyeongju</a> · <a href="index.html?region=gyeongsang&amp;city=tongyeong">Tongyeong</a>)</span></li>
+          <li><a href="index.html?region=chungcheong">Chungcheong</a></li>
+          <li><a href="index.html?region=jeju">Jeju</a></li>
         </ul>
       </div>
       <div>

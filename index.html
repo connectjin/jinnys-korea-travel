@@ -177,11 +177,29 @@
     <nav class="nav" aria-label="Main">
       <ul>
         <li><a href="index.html" aria-current="page">All stories</a></li>
-        <li><a href="index.html?cat=seoul">Seoul</a></li>
-        <li><a href="index.html?cat=gyeongju">Gyeongju</a></li>
-        <li><a href="index.html?cat=busan">Busan</a></li>
-        <li><a href="index.html?cat=jeju">Jeju</a></li>
-        <li><a href="#regions">More regions</a></li>
+        <li class="nav-regions">
+          <details class="nav-drop">
+            <summary>Regions</summary>
+            <div class="nav-drop-panel">
+              <ul>
+              <li><a href="index.html?region=seoul">Seoul</a></li>
+              <li><a href="index.html?region=incheon">Incheon</a></li>
+              <li><a href="index.html?region=gyeonggi">Gyeonggi</a></li>
+              <li><a href="index.html?region=gangwon">Gangwon</a></li>
+              <li><a href="index.html?region=jeolla">Jeolla</a></li>
+              <li>
+                <a href="index.html?region=gyeongsang">Gyeongsang</a>
+                <ul class="nav-drop-sub">
+                  <li><a href="index.html?region=gyeongsang&amp;city=gyeongju">Gyeongju</a></li>
+                  <li><a href="index.html?region=gyeongsang&amp;city=tongyeong">Tongyeong</a></li>
+                </ul>
+              </li>
+              <li><a href="index.html?region=chungcheong">Chungcheong</a></li>
+              <li><a href="index.html?region=jeju">Jeju</a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
         <li><a href="about.html">About Jinny</a></li>
       </ul>
     </nav>
@@ -191,12 +209,21 @@
   </div>
   <div class="mobile-nav" id="mobile-nav" data-mobile-nav>
     <ul>
-      <li><a href="index.html">All stories</a></li>
-      <li><a href="index.html?cat=seoul">Seoul</a></li>
-      <li><a href="index.html?cat=gyeongju">Gyeongju</a></li>
-      <li><a href="index.html?cat=busan">Busan</a></li>
-      <li><a href="index.html?cat=jeju">Jeju</a></li>
-      <li><a href="#regions">More regions</a></li>
+      <li><a href="index.html" aria-current="page">All stories</a></li>
+        <li><a href="index.html?region=seoul">Seoul</a></li>
+        <li><a href="index.html?region=incheon">Incheon</a></li>
+        <li><a href="index.html?region=gyeonggi">Gyeonggi</a></li>
+        <li><a href="index.html?region=gangwon">Gangwon</a></li>
+        <li><a href="index.html?region=jeolla">Jeolla</a></li>
+        <li class="mobile-nav-group">
+          <a href="index.html?region=gyeongsang">Gyeongsang</a>
+          <ul class="sub">
+            <li><a href="index.html?region=gyeongsang&amp;city=gyeongju">Gyeongju</a></li>
+            <li><a href="index.html?region=gyeongsang&amp;city=tongyeong">Tongyeong</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html?region=chungcheong">Chungcheong</a></li>
+        <li><a href="index.html?region=jeju">Jeju</a></li>
       <li><a href="about.html">About Jinny</a></li>
     </ul>
   </div>
@@ -210,7 +237,7 @@
     <p class="masthead-lede">I'm Jinny, a Korean writer in Seoul. These are the neighborhoods, food and small trends I go to myself, including plenty that never make a tourist list.</p>
     <ul class="insider-strip">
       <li><strong>1.2M+</strong><span>reads on my Korean-language blog</span></li>
-      <li><strong>Region by region</strong><span>Seoul, Gyeongju, Tongyeong, Busan, Jeju — the rest of Korea next</span></li>
+      <li><strong>8 regions</strong><span>Seoul and Gyeongsang are open; the other six are being written</span></li>
     </ul>
   </section>
 
@@ -227,14 +254,18 @@
   </section>
 
   <div class="filterbar wrap">
-    <div class="filters" role="group" aria-label="Filter stories by province or city">
-      <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="count">17</span></button>
-      <button class="chip" type="button" data-filter="seoul" aria-pressed="false">Seoul <span class="count">1</span></button>
-      <button class="chip" type="button" data-filter="gyeongju" aria-pressed="false">Gyeongju <span class="count">15</span></button>
-      <button class="chip" type="button" data-filter="tongyeong" aria-pressed="false">Tongyeong <span class="count">1</span></button>
-      <button class="chip" type="button" data-filter="busan" aria-pressed="false">Busan <span class="count">0</span></button>
-      <button class="chip" type="button" data-filter="jeju" aria-pressed="false">Jeju <span class="count">0</span></button>
+    <div class="filters filters--regions" role="group" aria-label="Filter stories by region" data-filters="regions">
+      <button class="chip" type="button" data-region="all" aria-pressed="true">All <span class="count">17</span></button>
+      <button class="chip" type="button" data-region="seoul" aria-pressed="false">Seoul <span class="count">1</span></button>
+      <button class="chip" type="button" data-region="incheon" aria-pressed="false" data-empty="true">Incheon <span class="count">0</span></button>
+      <button class="chip" type="button" data-region="gyeonggi" aria-pressed="false" data-empty="true">Gyeonggi <span class="count">0</span></button>
+      <button class="chip" type="button" data-region="gangwon" aria-pressed="false" data-empty="true">Gangwon <span class="count">0</span></button>
+      <button class="chip" type="button" data-region="jeolla" aria-pressed="false" data-empty="true">Jeolla <span class="count">0</span></button>
+      <button class="chip" type="button" data-region="gyeongsang" aria-pressed="false">Gyeongsang <span class="count">16</span></button>
+      <button class="chip" type="button" data-region="chungcheong" aria-pressed="false" data-empty="true">Chungcheong <span class="count">0</span></button>
+      <button class="chip" type="button" data-region="jeju" aria-pressed="false" data-empty="true">Jeju <span class="count">0</span></button>
     </div>
+    <div class="filters filters--cities" role="group" aria-label="Filter stories by city" data-filters="cities" hidden></div>
   </div>
 
   <section class="wrap section">
@@ -245,7 +276,7 @@
 
     <div class="grid">
 
-      <a class="card" href="posts/tongyeong-how-to-get-there-2-night-course.html" data-post-category="tongyeong">
+      <a class="card" href="posts/tongyeong-how-to-get-there-2-night-course.html" data-post-region="gyeongsang" data-post-city="tongyeong">
         <div class="card-figure">
           <img src="assets/images/tongyeong/tongyeong-somaemuldo-lighthouse-island.jpg" alt="The lighthouse island off Somaemuldo, with red-roofed buildings and cliffs above blue water" width="800" height="600" loading="lazy">
         </div>
@@ -257,7 +288,7 @@
         <p class="meta"><span>Dec 13, 2026</span><span class="dot"></span><span>12 min read</span></p>
       </a>
 
-      <a class="card" href="posts/gyeongju-hwangridan-gil-souvenir-guide.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-hwangridan-gil-souvenir-guide.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/miffy-store-gyeongju-hwangridan-gil.jpg" alt="A traveller holding a Miffy keyring in front of the Miffy Store in Gyeongju" width="800" height="1067" loading="lazy">
         </div>
@@ -269,7 +300,7 @@
         <p class="meta"><span>Dec 4, 2026</span><span class="dot"></span><span>11 min read</span></p>
       </a>
 
-      <a class="card" href="posts/gyeongju-hwangridan-gil-street-food-guide.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-hwangridan-gil-street-food-guide.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/gyeongju-10won-bread-cheese.jpg" alt="A 10-won bread split open with melted cheese stretching between the halves" width="800" height="1067" loading="lazy">
         </div>
@@ -281,7 +312,7 @@
         <p class="meta"><span>Dec 4, 2026</span><span class="dot"></span><span>9 min read</span></p>
       </a>
 
-      <a class="card" href="posts/gyeongju-starbucks-daereungwon-md-goods.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-starbucks-daereungwon-md-goods.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/gyeongju-starbucks-08-silla-princess-bear-keyring.jpg" alt="A hand holding the packaged Silla princess Bearista keyring from Starbucks Gyeongju Daereungwon" width="800" height="1067" loading="lazy">
         </div>
@@ -293,7 +324,7 @@
         <p class="meta"><span>Dec 4, 2026</span><span class="dot"></span><span>9 min read</span></p>
       </a>
 
-      <a class="card" href="posts/seongsu-lp-cafe-wanita.html" data-post-category="seoul">
+      <a class="card" href="posts/seongsu-lp-cafe-wanita.html" data-post-region="seoul">
         <div class="card-figure">
           <img src="assets/images/seoul/wanita-music-lounge-seongsu.jpg" alt="A guest flicking through an LP sleeve on a leather chair at Wanita Music Lounge in Seongsu" width="800" height="1067" loading="lazy">
         </div>
@@ -306,7 +337,7 @@
       </a>
 
 
-      <a class="card" href="posts/gyeongju-hwangridan-gil-10won-bread.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-hwangridan-gil-10won-bread.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/gyeongju-10won-06-split-bread-cheese-pull.jpg" alt="A 10-won bread split open with three-cheese filling stretching between the halves" width="800" height="1067" loading="lazy">
         </div>
@@ -318,7 +349,7 @@
         <p class="meta"><span>Nov 3, 2026</span><span class="dot"></span><span>7 min read</span></p>
       </a>
 
-      <a class="card" href="posts/gyeongju-hwangnam-foot-bath-cafe.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-hwangnam-foot-bath-cafe.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/gyeongju-footbath-15-private-booth-instructions.jpg" alt="Inside a private foot-bath booth with its instruction sheet, basin tap and folded towels" width="800" height="1067" loading="lazy">
         </div>
@@ -330,7 +361,7 @@
         <p class="meta"><span>Nov 2, 2026</span><span class="dot"></span><span>10 min read</span></p>
       </a>
 
-      <a class="card" href="posts/gyeongju-geumridan-gil-cafe-yeonhwa.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-geumridan-gil-cafe-yeonhwa.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/gyeongju-yeonhwa-01-alley-walk.jpg" alt="A visitor walking down a stone path between old walls towards a hanok cafe" width="800" height="1067" loading="lazy">
         </div>
@@ -342,7 +373,7 @@
         <p class="meta"><span>Nov 1, 2026</span><span class="dot"></span><span>8 min read</span></p>
       </a>
 
-      <a class="card" href="posts/gyeongju-hwangridan-gil-cafe-byeonggwajeom-asi.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-hwangridan-gil-cafe-byeonggwajeom-asi.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/gyeongju-asi-01-jinny-at-outdoor-table.jpg" alt="A visitor sitting at an outdoor table with drinks and a basket of rice cakes" width="800" height="1067" loading="lazy">
         </div>
@@ -354,7 +385,7 @@
         <p class="meta"><span>Nov 1, 2026</span><span class="dot"></span><span>9 min read</span></p>
       </a>
 
-      <a class="card" href="posts/gyeongju-hwangridan-gil-mtwey-saju-shop.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-hwangridan-gil-mtwey-saju-shop.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/gyeongju-mtwey-16-salt-jars-talismans.jpg" alt="A display case with white ceramic salt jars and small gold paper talismans" width="800" height="600" loading="lazy">
         </div>
@@ -367,7 +398,7 @@
       </a>
 
 
-      <a class="card" href="posts/gyeongju-hwangridan-gil-handasot-sotbap.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-hwangridan-gil-handasot-sotbap.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/gyeongju-handasot-18-abalone-sotbap.jpg" alt="An abalone sotbap in its pot with a dish of innard sauce beside it" width="800" height="600" loading="lazy">
         </div>
@@ -379,7 +410,7 @@
         <p class="meta"><span>Oct 18, 2026</span><span class="dot"></span><span>10 min read</span></p>
       </a>
 
-      <a class="card" href="posts/gyeongju-hwangridan-gil-tardang-fruit-mochi.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-hwangridan-gil-tardang-fruit-mochi.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/gyeongju-tardang-17-tangerine-mochi-bite.jpg" alt="A tangerine mochi bitten open, showing a whole segment inside cream" width="800" height="600" loading="lazy">
         </div>
@@ -391,7 +422,7 @@
         <p class="meta"><span>Oct 18, 2026</span><span class="dot"></span><span>8 min read</span></p>
       </a>
 
-      <a class="card" href="posts/gyeongju-hwangridan-gil-cafe-the-bench.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-hwangridan-gil-cafe-the-bench.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/gyeongju-dearbench-02-drink-tray.jpg" alt="A tray with an iced matcha latte, an americano and a financier on a yellow bench" width="800" height="600" loading="lazy">
         </div>
@@ -403,7 +434,7 @@
         <p class="meta"><span>Oct 18, 2026</span><span class="dot"></span><span>9 min read</span></p>
       </a>
 
-      <a class="card" href="posts/gyeongju-kangdong-resort-family-stay.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-kangdong-resort-family-stay.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/gyeongju-kangdong-12-family-condo-balcony-view.jpg" alt="A family condo living room looking out to green hills through sliding doors" width="800" height="600" loading="lazy">
         </div>
@@ -415,7 +446,7 @@
         <p class="meta"><span>Oct 19, 2026</span><span class="dot"></span><span>10 min read</span></p>
       </a>
 
-      <a class="card" href="posts/gyeongju-hwangridan-gil-luggage-storage.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-hwangridan-gil-luggage-storage.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/gyeongju-luggage-07-locker-price-board.jpg" alt="A yellow price board for the Hwangnam Market lockers beside the locker cabinets" width="800" height="1067" loading="lazy">
         </div>
@@ -427,7 +458,7 @@
         <p class="meta"><span>Oct 22, 2026</span><span class="dot"></span><span>10 min read</span></p>
       </a>
 
-      <a class="card" href="posts/gyeongju-hanok-stay-hwangnam-byeolchae.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-hanok-stay-hwangnam-byeolchae.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/gyeongju-byeolchae-01-balcony-at-railing.jpg" alt="A guest leaning on the wooden balcony railing of a hanok" width="800" height="1067" loading="lazy">
         </div>
@@ -439,7 +470,7 @@
         <p class="meta"><span>Oct 22, 2026</span><span class="dot"></span><span>11 min read</span></p>
       </a>
 
-      <a class="card" href="posts/gyeongju-kipic-sticker-photo-booth.html" data-post-category="gyeongju">
+      <a class="card" href="posts/gyeongju-kipic-sticker-photo-booth.html" data-post-region="gyeongsang" data-post-city="gyeongju">
         <div class="card-figure">
           <img src="assets/images/gyeongju/gyeongju-kipic-03-sticker-sheets-in-hand.jpg" alt="Two finished four-cut sticker sheets held up inside the KIPIC booth" width="800" height="600" loading="lazy">
         </div>
@@ -452,8 +483,8 @@
       </a>
 
       <div class="empty-state" data-empty-state>
-        <strong data-empty-title>No Busan or Jeju stories yet.</strong>
-        <span data-empty-body>The first ones are being written now. In the meantime, Seoul and Gyeongju are up.</span>
+        <strong data-empty-title>Nothing here yet.</strong>
+        <span data-empty-body>The first stories from this region are being written. Seoul and Gyeongsang are open in the meantime.</span>
       </div>
     </div>
   </section>
@@ -465,46 +496,72 @@
     </div>
     <ul class="region-index">
       <li class="region-row">
-        <a href="index.html?cat=seoul">
+        <a class="region-link" href="index.html?region=seoul">
           <span class="region-name">Seoul</span>
           <span class="region-note">Seongsu's listening rooms, Hannam, Euljiro, and whatever is new that month.</span>
           <span class="region-count">1 story</span>
           <span class="region-arrow" aria-hidden="true">→</span>
         </a>
       </li>
-      <li class="region-row">
-        <a href="index.html?cat=gyeongju">
-          <span class="region-name">Gyeongju</span>
-          <span class="region-note">Hwangridan-gil and Geumridan-gil: hanok cafes and stays, the snacks people queue for, lockers for your last day.</span>
-          <span class="region-count">15 stories</span>
+      <li class="region-row is-empty">
+        <a class="region-link" href="index.html?region=incheon">
+          <span class="region-name">Incheon</span>
+          <span class="region-note">Chinatown, the old port, and the islands past the airport.</span>
+          <span class="region-count">Coming soon</span>
+          <span class="region-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="region-row is-empty">
+        <a class="region-link" href="index.html?region=gyeonggi">
+          <span class="region-name">Gyeonggi</span>
+          <span class="region-note">Day trips an hour out of Seoul: fortress walls, pottery villages, the river.</span>
+          <span class="region-count">Coming soon</span>
+          <span class="region-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="region-row is-empty">
+        <a class="region-link" href="index.html?region=gangwon">
+          <span class="region-name">Gangwon</span>
+          <span class="region-note">Ski weekends, the east coast, and the mountain roads in between.</span>
+          <span class="region-count">Coming soon</span>
+          <span class="region-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li class="region-row is-empty">
+        <a class="region-link" href="index.html?region=jeolla">
+          <span class="region-name">Jeolla</span>
+          <span class="region-note">Jeonju, the islands, and the markets people plan whole holidays around.</span>
+          <span class="region-count">Coming soon</span>
           <span class="region-arrow" aria-hidden="true">→</span>
         </a>
       </li>
       <li class="region-row">
-        <a href="index.html?cat=tongyeong">
-          <span class="region-name">Tongyeong</span>
-          <span class="region-note">A harbour town at the bottom of the south coast: where the buses stop, how the Somaemuldo ferry works, and the two nights I'd spend there.</span>
-          <span class="region-count">1 story</span>
+        <a class="region-link" href="index.html?region=gyeongsang">
+          <span class="region-name">Gyeongsang</span>
+          <span class="region-note">Gyeongju's hanok streets, and the south coast around Tongyeong.</span>
+          <span class="region-count">16 stories</span>
+          <span class="region-arrow" aria-hidden="true">→</span>
+        </a>
+        <ul class="region-cities">
+          <li><a href="index.html?region=gyeongsang&amp;city=gyeongju">Gyeongju <span class="n">15</span></a></li>
+          <li><a href="index.html?region=gyeongsang&amp;city=tongyeong">Tongyeong <span class="n">1</span></a></li>
+        </ul>
+      </li>
+      <li class="region-row is-empty">
+        <a class="region-link" href="index.html?region=chungcheong">
+          <span class="region-name">Chungcheong</span>
+          <span class="region-note">Danyang, Gongju, and the quieter middle of the country.</span>
+          <span class="region-count">Coming soon</span>
           <span class="region-arrow" aria-hidden="true">→</span>
         </a>
       </li>
-      <li class="region-row is-soon">
-        <span class="region-name">Busan</span>
-        <span class="region-note">Haeundae at dawn, Yeongdo, and the seafood places I want to try there.</span>
-        <span class="region-count">Next up</span>
-        <span class="region-arrow" aria-hidden="true"></span>
-      </li>
-      <li class="region-row is-soon">
-        <span class="region-name">Jeju</span>
-        <span class="region-note">The island Koreans go back to every year, and the cafés people drive an hour for.</span>
-        <span class="region-count">In the works</span>
-        <span class="region-arrow" aria-hidden="true"></span>
-      </li>
-      <li class="region-row is-soon">
-        <span class="region-name">Gangwon · Gyeonggi · Jeolla</span>
-        <span class="region-note">Ski weekends, day trips from Seoul, and the food provinces people plan holidays around.</span>
-        <span class="region-count">On the list</span>
-        <span class="region-arrow" aria-hidden="true"></span>
+      <li class="region-row is-empty">
+        <a class="region-link" href="index.html?region=jeju">
+          <span class="region-name">Jeju</span>
+          <span class="region-note">The island Koreans go back to every year, and the cafés people drive an hour for.</span>
+          <span class="region-count">In the works</span>
+          <span class="region-arrow" aria-hidden="true">→</span>
+        </a>
       </li>
     </ul>
   </section>
@@ -558,12 +615,16 @@
       </div>
       <div>
         <h4>Regions</h4>
-        <ul>
-          <li><a href="index.html?cat=seoul">Seoul</a></li>
-          <li><a href="index.html?cat=gyeongju">Gyeongju</a></li>
-          <li><a href="index.html?cat=tongyeong">Tongyeong</a></li>
-          <li><a href="index.html?cat=busan">Busan (next up)</a></li>
-          <li><a href="index.html?cat=jeju">Jeju (in the works)</a></li>
+        <ul class="footer-regions">
+          <li><a href="index.html?region=seoul">Seoul</a></li>
+          <li><a href="index.html?region=incheon">Incheon</a></li>
+          <li><a href="index.html?region=gyeonggi">Gyeonggi</a></li>
+          <li><a href="index.html?region=gangwon">Gangwon</a></li>
+          <li><a href="index.html?region=jeolla">Jeolla</a></li>
+          <li><a href="index.html?region=gyeongsang">Gyeongsang</a>
+            <span class="footer-sub">(<a href="index.html?region=gyeongsang&amp;city=gyeongju">Gyeongju</a> · <a href="index.html?region=gyeongsang&amp;city=tongyeong">Tongyeong</a>)</span></li>
+          <li><a href="index.html?region=chungcheong">Chungcheong</a></li>
+          <li><a href="index.html?region=jeju">Jeju</a></li>
         </ul>
       </div>
       <div>
