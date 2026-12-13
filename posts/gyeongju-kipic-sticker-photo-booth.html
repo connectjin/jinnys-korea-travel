@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261213">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261213b">
 
 
 <script type="application/ld+json">
@@ -99,9 +99,13 @@
               <li><a href="../index.html?region=gyeonggi">Gyeonggi</a></li>
               <li><a href="../index.html?region=gangwon">Gangwon</a></li>
               <li><a href="../index.html?region=jeolla">Jeolla</a></li>
-              <li>
-                <a href="../index.html?region=gyeongsang" aria-current="page">Gyeongsang</a>
-                <ul class="nav-drop-sub">
+              <li class="nav-sub" data-nav-sub>
+                <button class="nav-sub-btn" type="button" aria-expanded="false"
+                        aria-controls="nav-sub-gyeongsang" data-nav-sub-btn>
+                  <span>Gyeongsang</span><span class="chev" aria-hidden="true">›</span>
+                </button>
+                <ul class="nav-sub-panel" id="nav-sub-gyeongsang">
+                  <li><a href="../index.html?region=gyeongsang">All Gyeongsang</a></li>
                   <li><a href="../index.html?region=gyeongsang&amp;city=gyeongju">Gyeongju</a></li>
                   <li><a href="../index.html?region=gyeongsang&amp;city=tongyeong">Tongyeong</a></li>
                 </ul>
@@ -127,9 +131,13 @@
         <li><a href="../index.html?region=gyeonggi">Gyeonggi</a></li>
         <li><a href="../index.html?region=gangwon">Gangwon</a></li>
         <li><a href="../index.html?region=jeolla">Jeolla</a></li>
-        <li class="mobile-nav-group">
-          <a href="../index.html?region=gyeongsang">Gyeongsang</a>
-          <ul class="sub">
+        <li class="mobile-nav-group" data-nav-sub>
+          <button class="mobile-sub-btn" type="button" aria-expanded="false"
+                  aria-controls="mobile-sub-gyeongsang" data-nav-sub-btn>
+            <span>Gyeongsang</span><span class="chev" aria-hidden="true">›</span>
+          </button>
+          <ul class="sub" id="mobile-sub-gyeongsang">
+            <li><a href="../index.html?region=gyeongsang">All Gyeongsang</a></li>
             <li><a href="../index.html?region=gyeongsang&amp;city=gyeongju">Gyeongju</a></li>
             <li><a href="../index.html?region=gyeongsang&amp;city=tongyeong">Tongyeong</a></li>
           </ul>
@@ -388,8 +396,7 @@
           <li><a href="../index.html?region=gyeonggi">Gyeonggi</a></li>
           <li><a href="../index.html?region=gangwon">Gangwon</a></li>
           <li><a href="../index.html?region=jeolla">Jeolla</a></li>
-          <li><a href="../index.html?region=gyeongsang">Gyeongsang</a>
-            <span class="footer-sub">(<a href="../index.html?region=gyeongsang&amp;city=gyeongju">Gyeongju</a> · <a href="../index.html?region=gyeongsang&amp;city=tongyeong">Tongyeong</a>)</span></li>
+          <li><a href="../index.html?region=gyeongsang">Gyeongsang</a></li>
           <li><a href="../index.html?region=chungcheong">Chungcheong</a></li>
           <li><a href="../index.html?region=jeju">Jeju</a></li>
         </ul>
@@ -412,6 +419,6 @@
   </div>
 </footer>
 
-<script src="../assets/js/main.js?v=20261213" defer></script>
+<script src="../assets/js/main.js?v=20261213b" defer></script>
 </body>
 </html>
