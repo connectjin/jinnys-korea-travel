@@ -195,6 +195,7 @@ p { margin: 0 0 1.15em; }
 
 .mobile-nav {
   display: none; border-top: 1px solid var(--line); background: var(--paper-2);
+  max-height: calc(100vh - 70px); overflow-y: auto;
 }
 .mobile-nav.is-open { display: block; }
 .mobile-nav ul { list-style: none; margin: 0; padding: 8px 0; }
