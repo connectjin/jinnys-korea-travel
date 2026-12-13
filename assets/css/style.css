@@ -14,6 +14,7 @@
   --accent-soft: #f0d9cd;
   --seoul: #2f5d62;
   --gyeongju: #8a5a2b;
+  --tongyeong: #2c6b57;
   --busan: #2b4a7d;
   --tips: #6b5b7b;
   --radius: 4px;
@@ -126,6 +127,50 @@ p { margin: 0 0 1.15em; }
 .nav a[aria-current="page"] { color: var(--ink); }
 .nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
 
+/* Regions menu in the header: eight regions, cities nested under theirs */
+.nav-regions { position: relative; }
+.nav-drop summary {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  list-style: none; position: relative; padding: 6px 2px;
+  color: var(--ink-soft); font-size: .82rem; letter-spacing: .12em;
+  text-transform: uppercase; font-weight: 500;
+}
+.nav-drop summary::-webkit-details-marker { display: none; }
+.nav-drop summary::marker { content: ""; }
+.nav-drop summary::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: var(--accent); transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform .25s ease;
+}
+.nav-drop summary:hover::before,
+.nav-drop[open] summary::before { transform: scaleX(1); }
+.nav-drop summary::after {
+  content: ""; width: 5px; height: 5px; margin-top: -3px;
+  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+  transform: rotate(45deg); opacity: .55;
+}
+.nav-drop[open] summary { color: var(--ink); }
+.nav-drop-panel {
+  position: absolute; top: calc(100% + 12px); left: -20px; z-index: 60;
+  min-width: 250px; padding: 16px 20px 14px;
+  background: var(--paper-2); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.nav-drop-panel ul { display: block; gap: 0; margin: 0; padding: 0; list-style: none; }
+.nav-drop-panel li { margin: 0; }
+.nav-drop-panel a {
+  display: block; padding: 6px 0; font-size: .74rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-soft); text-decoration: none;
+}
+.nav-drop-panel a:hover,
+.nav-drop-panel a[aria-current="page"] { color: var(--accent); }
+.nav-drop-sub {
+  margin: 2px 0 6px; padding-left: 12px; border-left: 1px solid var(--line);
+}
+.nav-drop-sub a {
+  padding: 4px 0; font-size: .7rem; color: var(--muted); letter-spacing: .08em;
+}
+
 .nav-toggle {
   display: inline-flex; align-items: center; gap: 8px; background: none;
   border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px;
@@ -156,6 +201,10 @@ p { margin: 0 0 1.15em; }
 .mobile-nav a {
   display: block; padding: 12px 20px; text-decoration: none; color: var(--ink);
   font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
+}
+.mobile-nav .sub { padding: 0; }
+.mobile-nav .sub a {
+  padding: 8px 20px 8px 34px; font-size: .72rem; letter-spacing: .1em; color: var(--muted);
 }
 @media (min-width: 900px) { .mobile-nav, .mobile-nav.is-open { display: none; } }
 
@@ -197,6 +246,12 @@ p { margin: 0 0 1.15em; }
   font-weight: 600; color: var(--accent);
 }
 .eyebrow::before { content: ""; width: 26px; height: 1px; background: currentColor; opacity: .6; }
+.eyebrow .crumb { display: inline; }
+.eyebrow .crumb a {
+  color: inherit; text-decoration: none;
+  border-bottom: 1px solid rgba(176, 74, 44, .32); padding-bottom: 1px;
+}
+.eyebrow .crumb a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
 /* ----------------------------------------------------------------- hero */
 
@@ -263,7 +318,20 @@ p { margin: 0 0 1.15em; }
 .chip[aria-pressed="true"] {
   background: var(--ink); border-color: var(--ink); color: var(--paper);
 }
+.chip[data-empty="true"] { border-style: dashed; color: var(--muted); }
+.chip[data-empty="true"][aria-pressed="true"] { color: var(--paper); }
 .chip .count { opacity: .55; margin-left: 6px; font-size: .68rem; }
+
+/* Second row: the cities inside the chosen region */
+.filters[hidden] { display: none; }
+.filters--cities {
+  margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line);
+}
+.filters--cities .chip {
+  font-size: .68rem; padding: 6px 14px; letter-spacing: .1em;
+  background: var(--paper-2);
+}
+.filters--cities .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); }
 
 /* ------------------------------------------------------------------ grid */
 
@@ -314,6 +382,7 @@ p { margin: 0 0 1.15em; }
 }
 .tag[data-category="seoul"] { background: #dbe8e6; color: var(--seoul); }
 .tag[data-category="gyeongju"] { background: #f0e2cd; color: var(--gyeongju); }
+.tag[data-category="tongyeong"] { background: #dcebe4; color: var(--tongyeong); }
 .tag[data-category="busan"] { background: #dde5f2; color: var(--busan); }
 .tag[data-category="tips"] { background: #e7e1ee; color: var(--tips); }
 
@@ -329,15 +398,14 @@ p { margin: 0 0 1.15em; }
 
 /* ---------------------------------------------------------- region index */
 
-#regions { scroll-margin-top: 84px; }
+#regions { scroll-margin-top: 180px; }
 
 .region-index {
   list-style: none; margin: 0 0 12px; padding: 0;
 }
 .region-row { border-bottom: 1px solid var(--line); }
-.region-row > a,
-.region-row.is-soon {
-  display: grid; gap: 6px 16px; padding: 18px 0;
+.region-link {
+  display: grid; gap: 6px 16px; padding: 18px 0 12px;
   grid-template-areas: "name count" "note note";
   grid-template-columns: 1fr auto;
   text-decoration: none; color: inherit;
@@ -353,21 +421,35 @@ p { margin: 0 0 1.15em; }
   color: var(--muted); white-space: nowrap;
 }
 .region-arrow { display: none; grid-area: arrow; color: var(--accent); font-size: 1rem; }
-.region-row > a:hover .region-name { color: var(--accent); }
-.region-row > a:hover .region-arrow { transform: translateX(4px); }
+.region-row a:hover .region-name { color: var(--accent); }
+.region-row a:hover .region-arrow { transform: translateX(4px); }
 .region-arrow { transition: transform .2s ease; }
-.region-row.is-soon .region-name { color: var(--ink-soft); }
-.region-row.is-soon .region-count { color: var(--accent); }
+.region-row.is-empty .region-name { color: var(--ink-soft); }
+.region-row.is-empty .region-count { color: var(--accent); }
+
+/* Cities nested under their region */
+.region-cities {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 8px;
+  margin: -2px 0 0; padding: 0 0 16px;
+}
+.region-cities a {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--paper-2); color: var(--ink-soft); text-decoration: none;
+  font-size: .78rem;
+}
+.region-cities a:hover { border-color: var(--ink); color: var(--ink); }
+.region-cities .n { font-size: .68rem; color: var(--muted); }
 
 @media (min-width: 820px) {
-  .region-row > a,
-  .region-row.is-soon {
+  .region-link {
     grid-template-areas: "name note count arrow";
     grid-template-columns: 190px 1fr 104px 24px;
-    align-items: baseline; gap: 24px; padding: 20px 0;
+    align-items: baseline; gap: 24px; padding: 20px 0 10px;
   }
   .region-count { justify-self: end; }
   .region-arrow { display: block; }
+  .region-cities { margin: -6px 0 0 214px; padding-bottom: 18px; }
 }
 
 /* --------------------------------------------------------------- strips */
@@ -427,6 +509,9 @@ p { margin: 0 0 1.15em; }
 .site-footer a { color: var(--ink-soft); text-decoration: none; font-size: .9rem; }
 .site-footer a:hover { color: var(--accent); }
 .footer-brand p { color: var(--muted); font-size: .88rem; max-width: 40ch; }
+.footer-regions .footer-sub { font-size: .78rem; color: var(--muted); }
+.footer-regions .footer-sub a { font-size: .82rem; color: var(--muted); }
+.footer-regions .footer-sub a:hover { color: var(--accent); }
 .disclosure {
   margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line);
   font-size: .74rem; color: var(--muted); line-height: 1.7;
