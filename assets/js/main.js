@@ -21,27 +21,14 @@
     if (btn) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
   }
 
-  // Desktop hover opens the city list; a click on the row toggles it too.
-  var canHover = window.matchMedia &&
-    window.matchMedia('(min-width: 900px) and (hover: hover)').matches;
-
+  // Desktop previews the list on hover (CSS); a click toggles it for
+  // keyboard and touch, where there is no hover to rely on.
   subGroups.forEach(function (group) {
     var btn = group.querySelector('[data-nav-sub-btn]');
     if (!btn) { return; }
     btn.addEventListener('click', function () {
       setSubOpen(group, !group.classList.contains('is-open'));
     });
-    if (canHover) {
-      var hoverTimer;
-      group.addEventListener('mouseenter', function () {
-        window.clearTimeout(hoverTimer);
-        setSubOpen(group, true);
-      });
-      group.addEventListener('mouseleave', function () {
-        window.clearTimeout(hoverTimer);
-        hoverTimer = window.setTimeout(function () { setSubOpen(group, false); }, 140);
-      });
-    }
   });
 
   /* Regions menu: close it when the click lands somewhere else ----------- */
