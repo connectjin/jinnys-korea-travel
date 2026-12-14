@@ -79,7 +79,17 @@
               <li><a href="index.html?region=seoul">Seoul</a></li>
               <li><a href="index.html?region=incheon">Incheon</a></li>
               <li><a href="index.html?region=gyeonggi">Gyeonggi</a></li>
-              <li><a href="index.html?region=gangwon">Gangwon</a></li>
+              <li class="nav-sub" data-nav-sub>
+                <button class="nav-sub-btn" type="button" aria-expanded="false"
+                        aria-controls="nav-sub-gangwon" data-nav-sub-btn>
+                  <span>Gangwon</span><span class="chev" aria-hidden="true">›</span>
+                </button>
+                <ul class="nav-sub-panel" id="nav-sub-gangwon">
+                  <li><a href="index.html?region=gangwon">All Gangwon</a></li>
+                  <li><a href="index.html?region=gangwon&amp;city=yangyang">Yangyang</a></li>
+                  <li><a href="index.html?region=gangwon&amp;city=pyeongchang">Pyeongchang</a></li>
+                </ul>
+              </li>
               <li><a href="index.html?region=jeolla">Jeolla</a></li>
               <li class="nav-sub" data-nav-sub>
                 <button class="nav-sub-btn" type="button" aria-expanded="false"
@@ -111,7 +121,17 @@
         <li><a href="index.html?region=seoul">Seoul</a></li>
         <li><a href="index.html?region=incheon">Incheon</a></li>
         <li><a href="index.html?region=gyeonggi">Gyeonggi</a></li>
-        <li><a href="index.html?region=gangwon">Gangwon</a></li>
+        <li class="mobile-nav-group" data-nav-sub>
+          <button class="mobile-sub-btn" type="button" aria-expanded="false"
+                  aria-controls="mobile-sub-gangwon" data-nav-sub-btn>
+            <span>Gangwon</span><span class="chev" aria-hidden="true">›</span>
+          </button>
+          <ul class="sub" id="mobile-sub-gangwon">
+            <li><a href="index.html?region=gangwon">All Gangwon</a></li>
+            <li><a href="index.html?region=gangwon&amp;city=yangyang">Yangyang</a></li>
+            <li><a href="index.html?region=gangwon&amp;city=pyeongchang">Pyeongchang</a></li>
+          </ul>
+        </li>
         <li><a href="index.html?region=jeolla">Jeolla</a></li>
         <li class="mobile-nav-group" data-nav-sub>
           <button class="mobile-sub-btn" type="button" aria-expanded="false"
@@ -155,14 +175,14 @@
     <div class="about-body">
       <h2>How these guides are made</h2>
       <ol class="how-list">
-        <li>When a trip, a stay or a meal is hosted by a tourism board or a brand, I say so at the top of the post, before the recommendation. What I thought of the place is still what I'd tell a friend.</li>
-        <li>Prices in Korean travel content go stale fast, so every guide says what I paid and when.</li>
-        <li>If the famous chicken shop tastes like ordinary chicken, the guide says so.</li>
-        <li>I check the boring parts too: the address in Korean and English, which exit to take, how long the walk is, the day it's closed.</li>
+        <li>At the end of every post I say whether I paid for the trip, the stay or the meal myself, or whether a tourism board or a brand hosted it.</li>
+        <li>Each guide gives the price I paid and the date I was there, because prices change.</li>
+        <li>The practical details are written out: the address in Korean and English, which exit to take, how long the walk is, and the day the place is closed.</li>
+        <li>The opinions are my own, and I say plainly when a place was not worth the trip.</li>
       </ol>
 
       <h2>Where it goes next</h2>
-      <p>Right now there are guides for <strong>Seoul</strong> (Seongsu-dong, and whatever I'm circling that month) and for <strong>Gyeongsang</strong>, which so far means <strong>Gyeongju</strong> and <strong>Tongyeong</strong>. <strong>Busan</strong> is next, then <strong>Jeju</strong>, then day trips into <strong>Gyeonggi</strong> and <strong>Gangwon</strong> and the food provinces, <strong>Jeolla</strong> and <strong>Chungcheong</strong>. Each region has its own row on the <a href="index.html#regions">home page</a>, with its cities underneath, and every post says which region it belongs to.</p>
+      <p>Right now there are guides for <strong>Seoul</strong>, for <strong>Gyeongsang</strong> (Gyeongju and Tongyeong), for <strong>Gangwon</strong> (Yangyang and Pyeongchang) and for <strong>Jeju</strong>. <strong>Busan</strong> is next, then <strong>Incheon</strong>, <strong>Gyeonggi</strong>, <strong>Jeolla</strong> and <strong>Chungcheong</strong>. Each region has its own row on the <a href="index.html#regions">home page</a>, with its cities underneath, and every post says which region it belongs to.</p>
 
       <p>If there's a place you want covered — or one you think I got wrong — the fastest way to reach me is through my <a href="https://m.blog.naver.com/iloveu30o0" rel="noopener" target="_blank">Korean blog</a>.</p>
 
