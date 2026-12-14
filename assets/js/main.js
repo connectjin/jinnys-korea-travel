@@ -61,6 +61,13 @@
     gyeongsang: [
       { id: 'gyeongju', name: 'Gyeongju' },
       { id: 'tongyeong', name: 'Tongyeong' }
+    ],
+    gangwon: [
+      { id: 'yangyang', name: 'Yangyang' },
+      { id: 'pyeongchang', name: 'Pyeongchang' }
+    ],
+    jeju: [
+      { id: 'jeju', name: 'Jeju City' }
     ]
   };
 
